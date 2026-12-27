@@ -21,6 +21,11 @@ Try FreshTrack to manage product inventory, track expiry dates, and receive expi
 - Public landing, privacy, and contact pages.
 - SEO metadata, sitemap, and robots.txt.
 - Responsive layout for desktop, tablet, and mobile.
+- AI camera scanning: barcode lookup (Open Food Facts) and expiry-date OCR (Tesseract.js).
+- AI inventory assistant (Google Gemini, server-side key).
+- Shopping list with low-stock suggestions.
+- Waste value tracking on the dashboard.
+- Vercel cron for scheduled notification generation.
 - Supabase PostgreSQL with Row Level Security.
 
 ## Technology stack
@@ -67,6 +72,8 @@ Optional variables:
 ```env
 SUPABASE_SERVICE_ROLE_KEY=
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+GEMINI_API_KEY=
+CRON_SECRET=
 ```
 
 Never put the service role key in a `NEXT_PUBLIC_` variable.
@@ -76,7 +83,8 @@ Never put the service role key in a `NEXT_PUBLIC_` variable.
 1. Create a Supabase project.
 2. Open the Supabase SQL Editor.
 3. Run `supabase/migrations/20261227000000_freshtrack_init.sql`.
-4. Add the project URL and anon public key to `.env.local`.
+4. Run `supabase/migrations/20261227010000_shopping_items.sql`.
+5. Add the project URL and anon public key to `.env.local`.
 5. Restart the development server.
 
 The migration creates the tables, indexes, triggers, Row Level Security policies, default categories, profile rows, and user settings rows.

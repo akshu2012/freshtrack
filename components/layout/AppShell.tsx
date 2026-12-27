@@ -6,6 +6,9 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   Package,
+  ScanLine,
+  Brain,
+  ShoppingCart,
   Clock3,
   ChartNoAxesCombined,
   Bell,
@@ -29,6 +32,9 @@ type NavItem = {
 const navItems: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/products", label: "My Products", icon: Package },
+  { href: "/scan", label: "Scan Product", icon: ScanLine },
+  { href: "/assistant", label: "AI Assistant", icon: Brain },
+  { href: "/shopping", label: "Shopping List", icon: ShoppingCart },
   { href: "/expiry", label: "Expiry Tracker", icon: Clock3 },
   { href: "/analytics", label: "Analytics", icon: ChartNoAxesCombined },
   { href: "/notifications", label: "Notifications", icon: Bell },

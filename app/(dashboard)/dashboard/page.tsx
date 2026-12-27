@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Package, AlertTriangle, Clock3, ShieldCheck, Wallet, ArrowRight } from "lucide-react";
+import { Package, AlertTriangle, Clock3, ShieldCheck, Wallet, ArrowRight, ScanLine, Brain, ShoppingCart, Trash2 } from "lucide-react";
 import { EmptyState } from "@/components/ui/ui";
 import { listProducts } from "@/lib/products/actions";
 import { getSettings } from "@/lib/settings/actions";
@@ -74,18 +74,22 @@ export default function DashboardPage() {
     let noExpiry = 0;
     let totalQuantity = 0;
     let inventoryValue = 0;
+    let wastedValue = 0;
 
     for (const product of products) {
       totalQuantity += Number(product.quantity || 0);
       inventoryValue += Number(product.purchase_price || 0) * Number(product.quantity || 0);
       const days = daysUntilExpiry(product.expiry_date, today);
+      if (days !== null && days < 0) {
+        wastedValue += Number(product.purchase_price || 0) * Number(product.quantity || 0);
+      }
       if (days === null) noExpiry += 1;
       else if (days < 0) expired += 1;
       else if (days <= warningDays) soon += 1;
       else safe += 1;
     }
 
-    return { expired, soon, safe, noExpiry, totalQuantity, inventoryValue };
+    return { expired, soon, safe, noExpiry, totalQuantity, inventoryValue, wastedValue };
   }, [products, today, warningDays]);
 
   const categoryData = useMemo(() => {
@@ -123,6 +127,7 @@ export default function DashboardPage() {
     { label: "Expiring soon", value: stats.soon, icon: Clock3, tone: "amber" },
     { label: "Safe", value: stats.safe, icon: ShieldCheck, tone: "green" },
     { label: "Inventory value", value: formatCurrency(stats.inventoryValue, settings?.currency || "LKR"), icon: Wallet, tone: "blue" },
+    { label: "Wasted value", value: formatCurrency(stats.wastedValue, settings?.currency || "LKR"), icon: Trash2, tone: "red" },
   ];
 
   if (loading) {
@@ -259,8 +264,17 @@ export default function DashboardPage() {
       <div className="card" style={{ padding: 18 }}>
         <h2 style={{ margin: "0 0 12px", fontSize: 18 }}>Quick actions</h2>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link href="/products" className="btn btn-primary btn-sm">
+          <Link href="/scan" className="btn btn-primary btn-sm">
+            <ScanLine size={15} /> Scan product <ArrowRight size={15} />
+          </Link>
+          <Link href="/products" className="btn btn-secondary btn-sm">
             <Package size={15} /> Add or edit products <ArrowRight size={15} />
+          </Link>
+          <Link href="/assistant" className="btn btn-secondary btn-sm">
+            <Brain size={15} /> AI assistant
+          </Link>
+          <Link href="/shopping" className="btn btn-secondary btn-sm">
+            <ShoppingCart size={15} /> Shopping list
           </Link>
           <Link href="/expiry" className="btn btn-secondary btn-sm">
             <Clock3 size={15} /> Review expiry tracker

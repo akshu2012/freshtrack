@@ -54,6 +54,18 @@ export type Notification = {
   created_at: string;
 }
 
+export type ShoppingItem = {
+  id: string;
+  user_id: string;
+  item_name: string;
+  quantity: number;
+  unit: string;
+  is_purchased: boolean;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type ActivityLog = {
   id: string;
   user_id: string;
@@ -97,6 +109,13 @@ export type NotificationInsert = {
 
 export type NotificationUpdate = Partial<Omit<Notification, "id" | "user_id" | "created_at">>;
 
+export type ShoppingItemInsert = {
+  user_id: string;
+  item_name: string;
+} & Partial<Omit<ShoppingItem, "id" | "user_id" | "created_at" | "updated_at">>;
+
+export type ShoppingItemUpdate = Partial<Omit<ShoppingItem, "id" | "user_id" | "created_at" | "updated_at">>;
+
 export type ActivityLogInsert = {
   user_id: string;
   action: string;
@@ -126,6 +145,7 @@ export interface Database {
       categories: { Row: Category; Insert: CategoryInsert; Update: CategoryUpdate; Relationships: [] };
       notifications: { Row: Notification; Insert: NotificationInsert; Update: NotificationUpdate; Relationships: [{ foreignKeyName: "notifications_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "products"; referencedColumns: ["id"] }] };
       activity_logs: { Row: ActivityLog; Insert: ActivityLogInsert; Update: ActivityLogUpdate; Relationships: [{ foreignKeyName: "activity_logs_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "products"; referencedColumns: ["id"] }] };
+      shopping_items: { Row: ShoppingItem; Insert: ShoppingItemInsert; Update: ShoppingItemUpdate; Relationships: [] };
       user_settings: { Row: UserSettings; Insert: UserSettingsInsert; Update: UserSettingsUpdate; Relationships: [] };
     };
     Views: Record<string, never>;
