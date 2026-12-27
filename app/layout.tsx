@@ -1,10 +1,10 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL("https://freshtrack-oljc.vercel.app"),
   title: {
-    default: "FreshTrack — Smart Expiry Tracking and Inventory",
+    default: "FreshTrack â€” Smart Expiry Tracking and Inventory",
     template: "%s | FreshTrack",
   },
   description:
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "FreshTrack",
-    title: "FreshTrack — Smart Expiry Tracking and Inventory",
+    title: "FreshTrack â€” Smart Expiry Tracking and Inventory",
     description:
       "Track what you own, know what is about to expire and keep your household stock fresh.",
   },
@@ -43,3 +43,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
