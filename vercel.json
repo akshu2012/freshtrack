@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npm run build && rm -rf Default && ln -s .next Default",
+  "buildCommand": "npm run build",
   "outputDirectory": "Default",
   "installCommand": "npm install"
 }
