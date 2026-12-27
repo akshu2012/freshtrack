@@ -2,6 +2,10 @@
 
 FreshTrack is a smart expiry tracking and inventory management web application. It helps users record products, track expiry dates, monitor quantities, calculate inventory value, view analytics, manage notifications, export reports, and configure personal settings.
 
+**Official website:** https://freshtrack-oljc.vercel.app/
+
+Try FreshTrack to manage product inventory, track expiry dates, and receive expiry reminders.
+
 ## Features
 
 - Email and password authentication with Supabase Auth.
