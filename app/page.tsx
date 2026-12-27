@@ -18,9 +18,9 @@ import {
 
 export const metadata = {
   alternates: { canonical: "/" },
-  title: "FreshTrack — Smart Expiry Tracking and Inventory",
+  title: "FreshTrack – Product Expiry Date & Reminder App",
   description:
-    "Track what you own, know what is about to expire and keep your household stock fresh. Free to start, works on phone, tablet and computer.",
+    "Track product expiry dates, organise your inventory and get automatic reminders before items expire. FreshTrack helps you manage groceries and reduce food waste.",
 };
 
 const features = [

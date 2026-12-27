@@ -4,25 +4,28 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://freshtrack-oljc.vercel.app"),
   title: {
-    default: "FreshTrack — Smart Expiry Tracking and Inventory",
+    default: "FreshTrack – Product Expiry Date & Reminder App",
     template: "%s | FreshTrack",
   },
   description:
-    "FreshTrack helps households and small teams track products, expiry dates and stock value. See what is about to expire, cut waste and plan purchases.",
+    "Track product expiry dates, organise your inventory and get automatic reminders before items expire. FreshTrack helps you manage groceries and reduce food waste.",
   applicationName: "FreshTrack",
   keywords: [
-    "expiry tracking",
-    "inventory management",
-    "grocery inventory",
-    "food waste",
-    "expiry alerts",
+    "product expiry date tracker",
+    "expiry date reminder app",
+    "expiry notification app",
+    "grocery expiry tracker",
+    "inventory management app",
+    "food expiry tracking",
+    "food waste reduction",
+    "product inventory management",
   ],
   openGraph: {
     type: "website",
     siteName: "FreshTrack",
-    title: "FreshTrack — Smart Expiry Tracking and Inventory",
+    title: "FreshTrack – Product Expiry Date & Reminder App",
     description:
-      "Track what you own, know what is about to expire and keep your household stock fresh.",
+      "Track product expiry dates, organise your inventory and receive automatic expiry notifications. Keep your groceries organised and reduce food waste with FreshTrack.",
   },
     robots: { index: true, follow: true },
   verification: {
