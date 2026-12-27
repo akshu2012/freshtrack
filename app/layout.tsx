@@ -24,7 +24,10 @@ export const metadata: Metadata = {
     description:
       "Track what you own, know what is about to expire and keep your household stock fresh.",
   },
-  robots: { index: true, follow: true },
+    robots: { index: true, follow: true },
+  verification: {
+    google: "wUeZbBzaGHcFlQ0L6682jeY8MbkRdBDkAQD8bZhS-V8",
+  },
 };
 
 export const viewport: Viewport = {
