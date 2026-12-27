@@ -1,6 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+
+// Google structured data: FreshTrack website and software application.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://freshtrack-oljc.vercel.app/#website",
+      "name": "FreshTrack",
+      "url": "https://freshtrack-oljc.vercel.app/",
+      "description": "Track product expiry dates, organise inventory and receive automatic expiry reminders.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://freshtrack-oljc.vercel.app/#software",
+      "name": "FreshTrack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://freshtrack-oljc.vercel.app/",
+      "image": "https://freshtrack-oljc.vercel.app/freshtrack-logo.svg",
+      "description": "FreshTrack is a web-based product inventory and expiry tracking application with automatic expiry notifications."
+    }
+  ]
+};
 export const metadata: Metadata = {
   metadataBase: new URL("https://freshtrack-oljc.vercel.app"),
   title: {
@@ -42,7 +67,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{children}</body>
     </html>
   );
 }
