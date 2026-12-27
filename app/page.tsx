@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
+  alternates: { canonical: "/" },
   title: "FreshTrack — Smart Expiry Tracking and Inventory",
   description:
     "Track what you own, know what is about to expire and keep your household stock fresh. Free to start, works on phone, tablet and computer.",
@@ -275,4 +276,3 @@ export default function HomePage() {
     </div>
   );
 }
-

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   robots: { index: true, follow: true },
 };
