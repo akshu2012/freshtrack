@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FreshTrack
 
-## Getting Started
+FreshTrack is a smart expiry tracking and inventory management web application. It helps users record products, track expiry dates, monitor quantities, calculate inventory value, view analytics, manage notifications, export reports, and configure personal settings.
 
-First, run the development server:
+## Features
+
+- Email and password authentication with Supabase Auth.
+- Protected dashboard and inventory pages.
+- Product management: add, edit, delete, search, filter, sort, paginate, and view details.
+- CSV import for products.
+- Expiry tracker with expired, today, tomorrow, 3-day, 7-day, 30-day, safe, and no-expiry groups.
+- Calendar view for upcoming expiry dates.
+- Analytics with Recharts charts.
+- Notifications centre with read/unread status and browser alert permission.
+- Reports with CSV export and browser printing.
+- Settings for profile, currency, timezone, expiry warning days, notification preferences, theme, and password.
+- Public landing, privacy, and contact pages.
+- SEO metadata, sitemap, and robots.txt.
+- Responsive layout for desktop, tablet, and mobile.
+- Supabase PostgreSQL with Row Level Security.
+
+## Technology stack
+
+- Next.js 16 with the App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Supabase Auth and PostgreSQL
+- Recharts
+- Lucide React
+
+## Project structure
+
+```text
+app/
+  (auth)/        Authentication pages
+  (dashboard)/   Protected application pages
+  (public)/      Public pages
+  api/           Route handlers
+components/      Reusable UI and feature components
+lib/             Supabase, data, validation, and formatting helpers
+supabase/        SQL migration and setup notes
+types/           Shared TypeScript types
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill in your Supabase values:
+
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR-ANON-PUBLIC-KEY
+```
+
+Optional variables:
+
+```env
+SUPABASE_SERVICE_ROLE_KEY=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Never put the service role key in a `NEXT_PUBLIC_` variable.
+
+## Database setup
+
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor.
+3. Run `supabase/migrations/20261227000000_freshtrack_init.sql`.
+4. Add the project URL and anon public key to `.env.local`.
+5. Restart the development server.
+
+The migration creates the tables, indexes, triggers, Row Level Security policies, default categories, profile rows, and user settings rows.
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run these commands before deployment:
 
-## Learn More
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+FreshTrack is prepared for Vercel free-tier deployment and Supabase free-tier hosting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push the repository to GitHub.
+2. Import the project into Vercel.
+3. Add the environment variables in Vercel.
+4. Set `NEXT_PUBLIC_SITE_URL` to the production URL.
+5. Configure Supabase Auth redirect URLs for the production domain.
+6. Deploy.
 
-## Deploy on Vercel
+### Free-tier notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Supabase free projects may pause after inactivity.
+- Supabase free tiers have limits for database rows, storage, bandwidth, and monthly active users.
+- Vercel free-tier deployments have build and runtime limits.
+- Check current limits in the Supabase and Vercel dashboards before relying on them.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## GitHub checklist
+
+- Confirm `.env.local` is not committed.
+- Confirm `node_modules`, `.next`, and build artifacts are ignored.
+- Confirm no service role keys or private data are committed.
+- Review the migration and README.
+- Run TypeScript, ESLint, and the production build.
+
+## License
+
+No license has been selected yet. Add a license file before publishing if you want to define reuse terms.
