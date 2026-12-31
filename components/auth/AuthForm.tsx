@@ -12,9 +12,9 @@ export type AuthMode = "login" | "signup" | "forgot" | "reset";
 
 const copy: Record<AuthMode, { title: string; subtitle: string; submit: string; loading: string }> = {
   login: { title: "Welcome back", subtitle: "Sign in to see your inventory and expiry reminders.", submit: "Sign in", loading: "Signing in…" },
-  signup: { title: "Create your FreshTrack account", subtitle: "Start tracking what you own and what needs to be used first.", submit: "Create account", loading: "Creating account…" },
+  signup: { title: "Create your YEXI account", subtitle: "Start tracking what you own and what needs to be used first.", submit: "Create account", loading: "Creating account…" },
   forgot: { title: "Reset your password", subtitle: "Enter the email on your account and we will send a reset link.", submit: "Send reset link", loading: "Sending…" },
-  reset: { title: "Set a new password", subtitle: "Choose a new password for your FreshTrack account.", submit: "Update password", loading: "Updating…" },
+  reset: { title: "Set a new password", subtitle: "Choose a new password for your YEXI account.", submit: "Update password", loading: "Updating…" },
 };
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
@@ -29,7 +29,7 @@ function AuthShell() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>FreshTrack</h1>
+        <h1>YEXI</h1>
         <p>Loading the form…</p>
       </div>
     </div>
@@ -163,9 +163,9 @@ function AuthFormInner({ mode }: { mode: AuthMode }) {
           </div>
           <div>
             <strong style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
-              freshtrack<span>.</span>
+              YEXI<span>.</span>
             </strong>
-            <span className="tiny muted" style={{ display: "block" }}>SMART INVENTORY</span>
+            <span className="tiny muted" style={{ display: "block" }}>YOUR EXPIRY MANAGER</span>
           </div>
         </div>
 

@@ -11,7 +11,7 @@ export default function ContactPage() {
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 24px 80px" }}>
       <h1>Contact</h1>
       <p className="muted">
-        For questions about this FreshTrack installation, contact the person or team that deployed it.
+        For questions about this YEXI installation, contact the person or team that deployed it.
       </p>
       <h2>Support</h2>
       <p>

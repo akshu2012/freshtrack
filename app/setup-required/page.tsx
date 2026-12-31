@@ -9,7 +9,7 @@ export default function SetupRequiredPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>FreshTrack needs configuration</h1>
+        <h1>YEXI needs configuration</h1>
         <p>
           The app does not have Supabase credentials yet. Create a Supabase project, run the migration in{" "}
           <code>supabase/migrations/20261227000000_freshtrack_init.sql</code>, then copy the project URL and

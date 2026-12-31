@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 24px 80px" }}>
       <h1>Privacy</h1>
       <p className="muted">
-        FreshTrack stores your inventory data in your own account. You control the products, categories, and settings you create.
+        YEXI stores your inventory data in your own account. You control the products, categories, and settings you create.
       </p>
       <h2>What is stored</h2>
       <p>
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       </p>
       <h2>What is not done</h2>
       <p>
-        FreshTrack does not sell personal data. It does not include advertising trackers. Background email reminders are not enabled in this version.
+        YEXI does not sell personal data. It does not include advertising trackers. Background email reminders are not enabled in this version.
       </p>
       <h2>Your choices</h2>
       <p>

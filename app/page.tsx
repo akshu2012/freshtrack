@@ -22,9 +22,9 @@ import {
 
 export const metadata = {
   alternates: { canonical: "/" },
-  title: "FreshTrack – AI-powered expiry and inventory management",
+  title: "YEXI — Your Expiry Manager",
   description:
-    "FreshTrack helps you track product expiry dates, scan barcodes, read expiry labels with OCR, and manage inventory with smart reminders. Reduce food waste and save money.",
+    "YEXI — Your Expiry Manager helps you track product expiry dates, scan barcodes, manage inventory and receive smart reminders. Never Miss an Expiry.",
 };
 
 const features = [
@@ -49,12 +49,12 @@ const benefits = [
 
 const steps = [
   { n: "1", title: "Add or scan", text: "Add products manually or scan a barcode or label. Details fill in automatically." },
-  { n: "2", title: "Track expiry", text: "FreshTrack sorts items into expired, today, soon and safe groups." },
+  { n: "2", title: "Track expiry", text: "YEXI sorts items into expired, today, soon and safe groups." },
   { n: "3", title: "Act and save", text: "Get reminders, use items in time, and reduce waste and cost." },
 ];
 
 const faqs = [
-  { q: "Is FreshTrack free to use?", a: "Yes. FreshTrack uses free services and free tiers. You can start without a credit card." },
+  { q: "Is YEXI free to use?", a: "Yes. YEXI uses free services and free tiers. You can start without a credit card." },
   { q: "Does scanning work on my phone?", a: "Yes. Barcode scanning and OCR work in the browser on modern phones and laptops." },
   { q: "Is my data private?", a: "Yes. Each account sees only its own data through Supabase authentication and row-level security." },
   { q: "What if a barcode is not found?", a: "You can edit the product details manually. Scanning is a helper, not a requirement." },
@@ -70,8 +70,8 @@ export default function HomePage() {
             <Leaf size={24} />
           </span>
           <span>
-            <strong>freshtrack<span>.</span></strong>
-            <small className="tiny muted" style={{ display: "block" }}>SMART INVENTORY</small>
+            <strong>YEXI<span>.</span></strong>
+            <small className="tiny muted" style={{ display: "block" }}>YOUR EXPIRY MANAGER</small>
           </span>
         </Link>
         <nav style={{ display: "flex", gap: 10, flexWrap: "wrap" }} aria-label="Main">
@@ -83,10 +83,10 @@ export default function HomePage() {
       <main className="landing-main">
         <section className="hero">
           <div>
-            <span className="eyebrow"><Sparkles size={14} /> AI-POWERED EXPIRY TRACKING</span>
+            <span className="eyebrow"><Sparkles size={14} /> NEVER MISS AN EXPIRY</span>
             <h1>Your Inventory. Smarter. Simpler. Automated.</h1>
             <p>
-              FreshTrack helps you record products, scan barcodes and labels, watch expiry dates and
+              YEXI helps you record products, scan barcodes and labels, watch expiry dates and
               get smart reminders. Spend less time typing and more time using what you already have.
             </p>
             <div className="hero-actions">
@@ -124,7 +124,7 @@ export default function HomePage() {
         <section id="features">
           <h2 className="section-title">AI-powered expiry tracking</h2>
           <p className="section-subtitle">
-            Scan a barcode or photograph a label. FreshTrack reads product details and expiry dates,
+            Scan a barcode or photograph a label. YEXI reads product details and expiry dates,
             then sorts your stock by urgency so you know what to use first.
           </p>
         </section>
@@ -137,11 +137,11 @@ export default function HomePage() {
           </p>
           <div className="feature-grid">
             <figure style={{ margin: 0 }}>
-              <Image src="/screenshots/landing.png" alt="FreshTrack landing page on desktop" width={1440} height={900} style={{ width: "100%", height: "auto", borderRadius: 12, border: "1px solid #eef1ee" }} />
+              <Image src="/screenshots/landing.png" alt="YEXI landing page on desktop" width={1440} height={900} style={{ width: "100%", height: "auto", borderRadius: 12, border: "1px solid #eef1ee" }} />
               <figcaption className="tiny muted" style={{ marginTop: 8 }}>Landing page on desktop</figcaption>
             </figure>
             <figure style={{ margin: 0 }}>
-              <Image src="/screenshots/login.png" alt="FreshTrack sign-in page on desktop" width={1440} height={900} style={{ width: "100%", height: "auto", borderRadius: 12, border: "1px solid #eef1ee" }} />
+              <Image src="/screenshots/login.png" alt="YEXI sign-in page on desktop" width={1440} height={900} style={{ width: "100%", height: "auto", borderRadius: 12, border: "1px solid #eef1ee" }} />
               <figcaption className="tiny muted" style={{ marginTop: 8 }}>Sign-in page on desktop</figcaption>
             </figure>
           </div>
@@ -224,7 +224,7 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="section-title">How FreshTrack works</h2>
+          <h2 className="section-title">How YEXI works</h2>
           <div className="feature-grid">
             {steps.map((step) => (
               <div className="feature-card" key={step.n}>
@@ -300,7 +300,7 @@ export default function HomePage() {
       </main>
 
       <footer className="landing-footer">
-        <span>© 2026 FreshTrack. A smarter inventory tool for fresher days.</span>
+        <span>© 2026 YEXI. A smarter inventory tool for fresher days.</span>
         <span>
           <Link href="/privacy" className="link">Privacy</Link> · <Link href="/contact" className="link">Contact</Link>
         </span>

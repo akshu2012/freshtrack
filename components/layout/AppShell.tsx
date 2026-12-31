@@ -66,7 +66,7 @@ export function AppShell({
     window.location.href = new URL("/login", window.location.origin).toString();
   }
 
-  const initials = (user.name ?? user.email ?? "FT")
+  const initials = (user.name ?? user.email ?? "YX")
     .split("@")[0]
     .slice(0, 2)
     .toUpperCase();
@@ -78,8 +78,8 @@ export function AppShell({
           <Leaf size={22} />
         </div>
         <div>
-          <strong>freshtrack<span>.</span></strong>
-          <small>SMART INVENTORY</small>
+          <strong>YEXI<span>.</span></strong>
+          <small>YOUR EXPIRY MANAGER</small>
         </div>
       </div>
 

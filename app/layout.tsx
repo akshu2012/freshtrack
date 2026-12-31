@@ -2,39 +2,39 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 
-// Google structured data: FreshTrack website and software application.
+// Google structured data: YEXI website and software application.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
       "@id": "https://freshtrack-oljc.vercel.app/#website",
-      "name": "FreshTrack",
+      "name": "YEXI",
       "url": "https://freshtrack-oljc.vercel.app/",
-      "description": "Track product expiry dates, organise inventory and receive automatic expiry reminders.",
+      "description": "YEXI — Your Expiry Manager. Track product expiry dates, organise inventory and receive automatic reminders.",
       "inLanguage": "en"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://freshtrack-oljc.vercel.app/#software",
-      "name": "FreshTrack",
+      "name": "YEXI",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "url": "https://freshtrack-oljc.vercel.app/",
       "image": "https://freshtrack-oljc.vercel.app/freshtrack-logo.svg",
-      "description": "FreshTrack is a web-based product inventory and expiry tracking application with automatic expiry notifications."
+      "description": "YEXI — Your Expiry Manager helps you track products, manage expiry dates and receive automatic reminders."
     }
   ]
 };
 export const metadata: Metadata = {
   metadataBase: new URL("https://freshtrack-oljc.vercel.app"),
   title: {
-    default: "FreshTrack – Product Expiry Date & Reminder App",
-    template: "%s | FreshTrack",
+    default: "YEXI — Your Expiry Manager",
+    template: "%s | YEXI",
   },
   description:
-    "Track product expiry dates, organise your inventory and get automatic reminders before items expire. FreshTrack helps you manage groceries and reduce food waste.",
-  applicationName: "FreshTrack",
+    "YEXI — Your Expiry Manager helps you manage products, track expiry dates, organise inventory and receive automatic reminders. Never Miss an Expiry.",
+  applicationName: "YEXI",
   keywords: [
     "product expiry date tracker",
     "expiry date reminder app",
@@ -47,10 +47,10 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "FreshTrack",
-    title: "FreshTrack – Product Expiry Date & Reminder App",
+    siteName: "YEXI",
+    title: "YEXI — Your Expiry Manager",
     description:
-      "Track product expiry dates, organise your inventory and receive automatic expiry notifications. Keep your groceries organised and reduce food waste with FreshTrack.",
+      "YEXI — Your Expiry Manager. Never Miss an Expiry. Manage products, track expiry dates and reduce food waste.",
   },
     robots: { index: true, follow: true },
   verification: {

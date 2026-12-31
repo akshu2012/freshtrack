@@ -102,7 +102,7 @@ export default function ReportsPage() {
         ["Category", "Products", "Quantity", "Inventory value"],
         ...categoryReport.map((row) => [row.category, row.products, row.quantity, row.value.toFixed(2)]),
       ];
-      downloadCsv(`freshtrack-${reportType}-report.csv`, toCsv(rows));
+      downloadCsv(`yexi-${reportType}-report.csv`, toCsv(rows));
       return;
     }
 
@@ -122,7 +122,7 @@ export default function ReportsPage() {
         product.notes ?? "",
       ]),
     ];
-    downloadCsv(`freshtrack-${reportType}-report.csv`, toCsv(rows));
+    downloadCsv(`yexi-${reportType}-report.csv`, toCsv(rows));
   }
 
   function printReport() {

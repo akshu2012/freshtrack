@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     location: p.storage_location,
   }));
 
-  const systemPrompt = `You are FreshTrack's inventory assistant. Answer using only the user's real inventory data below. Be concise and helpful. Today is ${today}. Currency default LKR. If asked about products not in inventory, say so. Never invent data. Inventory JSON: ${JSON.stringify(summary)}`;
+  const systemPrompt = `You are YEXI's inventory assistant. Answer using only the user's real inventory data below. Be concise and helpful. Today is ${today}. Currency default LKR. If asked about products not in inventory, say so. Never invent data. Inventory JSON: ${JSON.stringify(summary)}`;
 
   try {
     const res = await fetch(
